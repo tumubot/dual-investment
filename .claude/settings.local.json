@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sudo chmod -R 755 /Users/aditya/.npm/_cacache 2>/dev/null || true; npm install 2>&1 | tail -10)",
+      "Bash(npm run dev)",
+      "Bash(npm run build 2>&1 | tail -8)",
+      "Bash(npm run build 2>&1 | tail -5)",
+      "Bash(npm run build 2>&1)",
+      "Bash(sleep 3 && curl -s http://localhost:5173 | head -5)",
+      "Bash(sleep 3 && curl -s http://localhost:5173 | head -3)",
+      "Bash(find /Users/aditya/Desktop/dual-investment/src -name \"*.jsx\" -o -name \"*.js\" -o -name \"*.css\" | xargs sed -i '' 's/#F5A623/#3772FF/g; s/#FF6B6B/#FF4B55/g')",
+      "Bash(find /Users/aditya/Desktop/dual-investment/src -name \"*.jsx\" -o -name \"*.js\" -o -name \"*.css\" | xargs sed -i '' 's/badge-yellow/badge-accent/g')",
+      "Bash(pkill -f \"vite\" 2>/dev/null; pkill -f \"npm run dev\" 2>/dev/null; echo \"Killed\")",
+      "Bash(npm run build 2>&1 | tail -5 && grep -c \"3772FF\" dist/assets/*.css && grep -c \"F0B90B\\\\|FCD535\\\\|f0b90b\" dist/assets/*.css || echo \"0 yellows found\")",
+      "Bash(grep -o \"#[0-9a-fA-F]\\\\{6\\\\}\" dist/assets/*.css | sort | uniq)"
+    ]
+  }
+}

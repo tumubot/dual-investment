@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #0D1117;
+    color: #FFFFFF;
+    font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0D1117;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #222A3D;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2E3B57;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-app-card border border-app-border rounded-xl p-4;
+  }
+  .btn-primary {
+    @apply bg-app-accent text-white font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity;
+  }
+  .btn-secondary {
+    @apply bg-app-hover border border-app-border text-app-text px-4 py-2 rounded-lg hover:border-app-accent transition-colors;
+  }
+  .badge {
+    @apply px-2 py-0.5 rounded text-xs font-semibold;
+  }
+  .badge-green {
+    @apply badge bg-app-green/20 text-app-green;
+  }
+  .badge-red {
+    @apply badge bg-app-red/20 text-app-red;
+  }
+  .badge-accent {
+    @apply badge bg-app-accent/20 text-app-accent;
+  }
+  .badge-muted {
+    @apply badge bg-app-muted/20 text-app-muted;
+  }
+  .input {
+    @apply bg-app-hover border border-app-border rounded-lg px-3 py-2 text-app-text placeholder-app-muted focus:outline-none focus:border-app-accent transition-colors w-full;
+  }
+  .label {
+    @apply text-app-muted text-xs uppercase tracking-wider mb-1 block;
+  }
+  .tab-btn {
+    @apply px-4 py-2 text-sm font-medium rounded-lg transition-colors;
+  }
+  .tab-active {
+    @apply tab-btn bg-app-accent text-white;
+  }
+  .tab-inactive {
+    @apply tab-btn text-app-muted hover:text-app-text;
+  }
+}
+
+.price-up {
+  color: #00C087;
+  transition: color 0.3s;
+}
+.price-down {
+  color: #FF4B55;
+  transition: color 0.3s;
+}
+.price-neutral {
+  color: #FFFFFF;
+}
+
+.blink-green {
+  animation: blinkGreen 0.4s ease-in-out;
+}
+.blink-red {
+  animation: blinkRed 0.4s ease-in-out;
+}
+
+@keyframes blinkGreen {
+  0%, 100% { color: #FFFFFF; }
+  50% { color: #00C087; }
+}
+@keyframes blinkRed {
+  0%, 100% { color: #FFFFFF; }
+  50% { color: #FF4B55; }
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #222A3D;
+}
+.recharts-text {
+  fill: #8A9BB0;
+  font-size: 11px;
+  font-family: 'Lato', sans-serif;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #161B27 !important;
+  border: 1px solid #222A3D !important;
+  border-radius: 8px !important;
+}
